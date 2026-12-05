@@ -1,0 +1,294 @@
+{
+ "label": "v6a",
+ "solver": "anggota\\rayka\\v6\\solver.py",
+ "time": "2026-12-04 13:49:17",
+ "seeds": [
+  1
+ ],
+ "final": {
+  "Q": 95.28573621328593,
+  "S": 100.0,
+  "E": 89.68090289321435,
+  "K": 76.79089687054115,
+  "nilai": 92,
+  "cpmk": {
+   "CPMK-1": 76.79089687054115,
+   "CPMK-2": 89.68090289321435,
+   "CPMK-3": 95.9592024685308
+  }
+ },
+ "per_instance": [
+  {
+   "Q": 98.54288538592145,
+   "S": 100.0,
+   "E": 98.17642906349478,
+   "K": 84.8712894488522,
+   "total": 96.5828890084049,
+   "instance": "P-G-N",
+   "fit_median": 1.100490089898941
+  },
+  {
+   "Q": 97.30307826584645,
+   "S": 100.0,
+   "E": 85.93982877027922,
+   "K": 73.42486252613028,
+   "total": 92.2865506539693,
+   "instance": "P-G-T",
+   "fit_median": 1.081449524895082
+  },
+  {
+   "Q": 96.12747362690294,
+   "S": 100.0,
+   "E": 95.36457366889023,
+   "K": 76.6514963159076,
+   "total": 93.47889467386143,
+   "instance": "P-R-N",
+   "fit_median": 0.8965113595904977
+  },
+  {
+   "Q": 89.28813057536162,
+   "S": 100.0,
+   "E": 74.98608283694308,
+   "K": 65.714083829081,
+   "total": 84.67790334512058,
+   "instance": "P-R-T",
+   "fit_median": 1.424231197807593
+  },
+  {
+   "Q": 93.86916688561864,
+   "S": 100.0,
+   "E": 93.85583300280832,
+   "K": 71.84405178668496,
+   "total": 91.17648284979518,
+   "instance": "P-S-N",
+   "fit_median": 1.458288364573087
+  },
+  {
+   "Q": 96.5836825400645,
+   "S": 100.0,
+   "E": 89.76267001687047,
+   "K": 88.23959731659087,
+   "total": 94.6505496240579,
+   "instance": "P-S-T",
+   "fit_median": 1.4454969930811934
+  }
+ ],
+ "runs": [
+  {
+   "instance": "P-G-N",
+   "seed": 1,
+   "status": "OK",
+   "fe": 5525,
+   "budget": 12000,
+   "wall_s": 42.987,
+   "cpu_limit_s": 25,
+   "fitness": 1.100490089898941,
+   "checkpoints": {
+    "10%": 1.1041124825815096,
+    "25%": 1.1015520368271872,
+    "50%": 1.099806439454107,
+    "100%": 1.099806439454107
+   },
+   "measure": 0.057501480717573515,
+   "Q_run": 98.54288538592145,
+   "K_run": 84.8712894488522,
+   "metrics": {
+    "makespan": 1518.5,
+    "cost": 7746.465,
+    "di": 0.038780954614556676,
+    "avg_rt": 693.62875,
+    "sla": 0.057501480717573515,
+    "sla_violations": 31,
+    "avg_tardiness": 7.906203333333333,
+    "penalty": 0.0,
+    "ru": 0.982783174185051,
+    "throughput": 0.3951267698386566,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=600 m=40 budget=12000 cpu=25.0s keluarga=GoCJ\r\n[A] versi=calib best=1.296 via maxmin\r\n[I] 2 jadwal dasar, 600 task di-probe, FE=614\r\n[A] versi=id best=1.112 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.11\r\n[B] Salp sampai t=0.40\r\n[B] Salp Swarm 160 iterasi, food source surrogate=1.1007\r\n[B] best=1.11 FE=717\r\n[C] VNS: 7 perbaikan (0 gabungan), 144 langkah plateau, best=1.1\r\nselesai best=1.1 FE=5525/12000 t=1.00\r\n"
+  },
+  {
+   "instance": "P-G-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 1500,
+   "budget": 1500,
+   "wall_s": 10.333,
+   "cpu_limit_s": 15,
+   "fitness": 1.081449524895082,
+   "checkpoints": {
+    "10%": 1.2102754093286356,
+    "25%": 1.0858932439886952,
+    "50%": 1.0827736854126429,
+    "100%": 1.0809884764833457
+   },
+   "measure": 0.07445583135688383,
+   "Q_run": 97.30307826584645,
+   "K_run": 73.42486252613028,
+   "metrics": {
+    "makespan": 1525.5,
+    "cost": 3969.1349999999998,
+    "di": 0.034481472425183075,
+    "avg_rt": 696.1841666666667,
+    "sla": 0.07445583135688383,
+    "sla_violations": 19,
+    "avg_tardiness": 15.678053333333336,
+    "penalty": 0.0,
+    "ru": 0.9885652245165519,
+    "throughput": 0.19665683382497542,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=300 m=20 budget=1500 cpu=15.0s keluarga=GoCJ\r\n[A] versi=blend best=1.21 via maxmin\r\n[I] 2 jadwal dasar, 300 task di-probe, FE=314\r\n[A] versi=id best=1.086 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.085\r\n[B] Salp sampai t=0.50\r\n[B] Salp Swarm 304 iterasi, food source surrogate=1.0808\r\n[B] best=1.085 FE=416\r\n[C] VNS: 3 perbaikan (0 gabungan), 32 langkah plateau, best=1.081\r\nselesai best=1.081 FE=1500/1500 t=0.54\r\n"
+  },
+  {
+   "instance": "P-R-N",
+   "seed": 1,
+   "status": "OK",
+   "fe": 6389,
+   "budget": 16000,
+   "wall_s": 68.44,
+   "cpu_limit_s": 40,
+   "fitness": 0.8965113595904977,
+   "checkpoints": {
+    "10%": 0.9042096760442292,
+    "25%": 0.8980798430195406,
+    "50%": 0.8965060641471051,
+    "100%": 0.8965060641471051
+   },
+   "measure": 0.11562607397363328,
+   "Q_run": 96.12747362690294,
+   "K_run": 76.6514963159076,
+   "metrics": {
+    "makespan": 1871.9799999999998,
+    "cost": 12180.05257,
+    "di": 0.03854627056062682,
+    "avg_rt": 873.3538293749999,
+    "sla": 0.11562607397363328,
+    "sla_violations": 83,
+    "avg_tardiness": 19.670506874999997,
+    "penalty": 0.0,
+    "ru": 0.9862198278129205,
+    "throughput": 0.4273549931089008,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=800 m=52 budget=16000 cpu=40.0s keluarga=SYN\r\n[A] versi=raw best=1.098 via maxmin\r\n[I] 6 jadwal dasar, 800 task di-probe, FE=818\r\n[A] versi=id best=0.9089 via sa\r\n[C] VNS: 2 perbaikan (1 gabungan), 1 langkah plateau, best=0.908\r\n[B] Salp sampai t=0.50\r\n[B] Salp Swarm 312 iterasi, food source surrogate=0.9079\r\n[B] best=0.9076 FE=922\r\n[C] VNS: 40 perbaikan (6 gabungan), 131 langkah plateau, best=0.8965\r\nselesai best=0.8965 FE=6389/16000 t=1.00\r\n"
+  },
+  {
+   "instance": "P-R-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 2500,
+   "budget": 2500,
+   "wall_s": 23.158,
+   "cpu_limit_s": 25,
+   "fitness": 1.424231197807593,
+   "checkpoints": {
+    "10%": 1.470603689724639,
+    "25%": 1.4294067549809528,
+    "50%": 1.4262842056804388,
+    "100%": 1.423881680043276
+   },
+   "measure": 0.09747578493712881,
+   "Q_run": 89.28813057536162,
+   "K_run": 65.714083829081,
+   "metrics": {
+    "makespan": 66233.794,
+    "cost": 249766.9397,
+    "di": 0.0794058919105968,
+    "avg_rt": 18811.748335,
+    "sla": 0.09747578493712881,
+    "sla_violations": 37,
+    "avg_tardiness": 1044.7143760000004,
+    "penalty": 0.0,
+    "ru": 0.970665788567276,
+    "throughput": 0.007549016443177029,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=500 m=32 budget=2500 cpu=25.0s keluarga=SYN\r\n[A] versi=raw best=1.471 via maxmin\r\n[I] 2 jadwal dasar, 500 task di-probe, FE=514\r\n[A] versi=id best=1.43 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.429\r\n[B] Salp sampai t=0.50\r\n[B] Salp Swarm 272 iterasi, food source surrogate=1.4189\r\n[B] best=1.429 FE=621\r\n[C] VNS: 4 perbaikan (1 gabungan), 55 langkah plateau, best=1.424\r\nselesai best=1.424 FE=2500/2500 t=0.57\r\n"
+  },
+  {
+   "instance": "P-S-N",
+   "seed": 1,
+   "status": "OK",
+   "fe": 6208,
+   "budget": 12000,
+   "wall_s": 43.059,
+   "cpu_limit_s": 25,
+   "fitness": 1.458288364573087,
+   "checkpoints": {
+    "10%": 1.4596693948817132,
+    "25%": 1.4576864063545303,
+    "50%": 1.4576864063545303,
+    "100%": 1.4576864063545303
+   },
+   "measure": 0.07484867972943295,
+   "Q_run": 93.86916688561864,
+   "K_run": 71.84405178668496,
+   "metrics": {
+    "makespan": 68184.0,
+    "cost": 333568.06,
+    "di": 0.1549259352862325,
+    "avg_rt": 13307.803333333333,
+    "sla": 0.07484867972943295,
+    "sla_violations": 33,
+    "avg_tardiness": 893.76861,
+    "penalty": 0.0,
+    "ru": 0.9687631079138801,
+    "throughput": 0.008799718409010912,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=600 m=40 budget=12000 cpu=25.0s keluarga=SDSC\r\n[A] versi=blend best=1.62 via maxmin\r\n[I] 2 jadwal dasar, 600 task di-probe, FE=614\r\n[A] versi=id best=1.464 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.463\r\n[B] Salp sampai t=0.39\r\n[B] Salp Swarm 120 iterasi, food source surrogate=1.4581\r\n[B] best=1.463 FE=719\r\n[C] VNS: 5 perbaikan (0 gabungan), 167 langkah plateau, best=1.458\r\nselesai best=1.458 FE=6208/12000 t=1.00\r\n"
+  },
+  {
+   "instance": "P-S-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 1500,
+   "budget": 1500,
+   "wall_s": 11.792,
+   "cpu_limit_s": 15,
+   "fitness": 1.4454969930811934,
+   "checkpoints": {
+    "10%": 1.5249785045020485,
+    "25%": 1.4540814567492304,
+    "50%": 1.4454070046412877,
+    "100%": 1.4451078644349056
+   },
+   "measure": 0.09111566116548395,
+   "Q_run": 96.5836825400645,
+   "K_run": 88.23959731659087,
+   "metrics": {
+    "makespan": 100156.0,
+    "cost": 245300.15999999997,
+    "di": 0.10325771001244052,
+    "avg_rt": 29402.833333333332,
+    "sla": 0.09111566116548395,
+    "sla_violations": 20,
+    "avg_tardiness": 1632.8021733333333,
+    "penalty": 0.0,
+    "ru": 0.9774335786173569,
+    "throughput": 0.0029953272894284915,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=300 m=20 budget=1500 cpu=15.0s keluarga=SDSC\r\n[A] versi=calib best=1.525 via maxmin\r\n[I] 2 jadwal dasar, 300 task di-probe, FE=314\r\n[A] versi=id best=1.454 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.453\r\n[B] Salp sampai t=0.50\r\n[B] Salp Swarm 240 iterasi, food source surrogate=1.4431\r\n[B] best=1.452 FE=417\r\n[C] VNS: 4 perbaikan (0 gabungan), 30 langkah plateau, best=1.445\r\nselesai best=1.445 FE=1500/1500 t=0.55\r\n"
+  }
+ ]
+}
