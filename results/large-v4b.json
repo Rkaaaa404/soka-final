@@ -1,0 +1,333 @@
+{
+ "label": "large-v4b",
+ "solver": "anggota\\rayka\\v4\\solver.py",
+ "time": "2026-12-04 07:11:42",
+ "seeds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "final": {
+  "Q": 100.0,
+  "S": 96.13433628066886,
+  "E": 100.0,
+  "K": 45.322615472511416,
+  "nilai": 91,
+  "cpmk": {
+   "CPMK-1": 45.322615472511416,
+   "CPMK-2": 100.0,
+   "CPMK-3": 99.44776232580985
+  }
+ },
+ "per_instance": [
+  {
+   "Q": 100.0,
+   "S": 98.66767306277994,
+   "E": 100.0,
+   "K": 46.12764182390282,
+   "total": 91.78591357986342,
+   "instance": "L-G-N",
+   "fit_median": 1.1829679870428285
+  },
+  {
+   "Q": 100.0,
+   "S": 93.60099949855778,
+   "E": 100.0,
+   "K": 44.51758912112001,
+   "total": 91.03773831802378,
+   "instance": "L-S-T",
+   "fit_median": 1.4963529071600599
+  }
+ ],
+ "runs": [
+  {
+   "instance": "L-G-N",
+   "seed": 1,
+   "status": "OK",
+   "fe": 5299,
+   "budget": 20000,
+   "wall_s": 68.785,
+   "cpu_limit_s": 40,
+   "fitness": 1.1784624962268693,
+   "checkpoints": {
+    "10%": 1.215777184246787,
+    "25%": 1.1775046881961708,
+    "50%": 1.1775046881961708,
+    "100%": 1.1775046881961708
+   },
+   "measure": 0.07397078466727862,
+   "Q_run": 100.0,
+   "K_run": 44.75140088068926,
+   "metrics": {
+    "makespan": 1647.0,
+    "cost": 11540.644999999999,
+    "di": 0.41542018749737253,
+    "avg_rt": 615.2280555555556,
+    "sla": 0.07397078466727862,
+    "sla_violations": 58,
+    "avg_tardiness": 12.443416666666666,
+    "penalty": 0.0,
+    "ru": 0.8462474385245902,
+    "throughput": 0.546448087431694,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s\r\nkeluarga=G strategi=langsung\r\n[A] versi=blend best=1.279 via maxmin\r\n[C] VNS: 3 perbaikan (2 gabungan), 0 langkah plateau, best=1.257\r\n[B] Salp sampai t=0.20\r\n[C] VNS: 40 perbaikan (5 gabungan), 122 langkah plateau, best=1.178\r\nselesai best=1.178 FE=5299/20000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-G-N",
+   "seed": 2,
+   "status": "OK",
+   "fe": 5231,
+   "budget": 20000,
+   "wall_s": 68.65,
+   "cpu_limit_s": 40,
+   "fitness": 1.1724314809430318,
+   "checkpoints": {
+    "10%": 1.2094234185327914,
+    "25%": 1.1725593988747494,
+    "50%": 1.171852416248323,
+    "100%": 1.171852416248323
+   },
+   "measure": 0.06411447301793427,
+   "Q_run": 100.0,
+   "K_run": 46.78321581697624,
+   "metrics": {
+    "makespan": 1644.0,
+    "cost": 11534.539999999999,
+    "di": 0.39627984693556795,
+    "avg_rt": 618.0822222222222,
+    "sla": 0.06411447301793427,
+    "sla_violations": 50,
+    "avg_tardiness": 11.179757777777777,
+    "penalty": 0.0,
+    "ru": 0.8503661515358881,
+    "throughput": 0.5474452554744526,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s\r\nkeluarga=G strategi=langsung\r\n[A] versi=blend best=1.279 via maxmin\r\n[C] VNS: 2 perbaikan (0 gabungan), 1 langkah plateau, best=1.26\r\n[B] Salp sampai t=0.21\r\n[C] VNS: 43 perbaikan (7 gabungan), 117 langkah plateau, best=1.172\r\nselesai best=1.172 FE=5231/20000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-G-N",
+   "seed": 3,
+   "status": "OK",
+   "fe": 5226,
+   "budget": 20000,
+   "wall_s": 68.632,
+   "cpu_limit_s": 40,
+   "fitness": 1.1884393281975494,
+   "checkpoints": {
+    "10%": 1.217204632508423,
+    "25%": 1.1885900518703056,
+    "50%": 1.188175772005851,
+    "100%": 1.188175772005851
+   },
+   "measure": 0.06282382234671373,
+   "Q_run": 100.0,
+   "K_run": 47.04927511020985,
+   "metrics": {
+    "makespan": 1688.5,
+    "cost": 11473.96,
+    "di": 0.47634170815107796,
+    "avg_rt": 624.9708333333333,
+    "sla": 0.06282382234671373,
+    "sla_violations": 49,
+    "avg_tardiness": 10.945241111111113,
+    "penalty": 0.0,
+    "ru": 0.8311544547675451,
+    "throughput": 0.5330174711282203,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s\r\nkeluarga=G strategi=langsung\r\n[A] versi=blend best=1.279 via maxmin\r\n[C] VNS: 2 perbaikan (2 gabungan), 1 langkah plateau, best=1.258\r\n[B] Salp sampai t=0.24\r\n[C] VNS: 38 perbaikan (9 gabungan), 122 langkah plateau, best=1.188\r\nselesai best=1.188 FE=5226/20000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-G-N",
+   "seed": 4,
+   "status": "OK",
+   "fe": 4978,
+   "budget": 20000,
+   "wall_s": 68.785,
+   "cpu_limit_s": 40,
+   "fitness": 1.1874734778587879,
+   "checkpoints": {
+    "10%": 1.1976767891851587,
+    "25%": 1.186701277137697,
+    "50%": 1.186701277137697,
+    "100%": 1.186701277137697
+   },
+   "measure": 0.06826954062495387,
+   "Q_run": 100.0,
+   "K_run": 45.92667548773592,
+   "metrics": {
+    "makespan": 1677.5,
+    "cost": 11485.085,
+    "di": 0.473328986161503,
+    "avg_rt": 614.3713888888889,
+    "sla": 0.06826954062495387,
+    "sla_violations": 53,
+    "avg_tardiness": 12.253116666666667,
+    "penalty": 0.0,
+    "ru": 0.8356324515648286,
+    "throughput": 0.5365126676602087,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s\r\nkeluarga=G strategi=langsung\r\n[A] versi=blend best=1.279 via maxmin\r\n[C] VNS: 3 perbaikan (1 gabungan), 0 langkah plateau, best=1.258\r\n[B] Salp sampai t=0.20\r\n[C] VNS: 35 perbaikan (10 gabungan), 117 langkah plateau, best=1.187\r\nselesai best=1.187 FE=4978/20000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 4972,
+   "budget": 5000,
+   "wall_s": 68.584,
+   "cpu_limit_s": 40,
+   "fitness": 1.5142743272997674,
+   "checkpoints": {
+    "10%": 1.5555991054712475,
+    "25%": 1.5489861512604906,
+    "50%": 1.5203265376134092,
+    "100%": 1.5137805553679504
+   },
+   "measure": 0.09708450290884375,
+   "Q_run": 100.0,
+   "K_run": 44.53292934863023,
+   "metrics": {
+    "makespan": 81305.0,
+    "cost": 581503.51,
+    "di": 0.21686879068022444,
+    "avg_rt": 15545.807777777778,
+    "sla": 0.09708450290884375,
+    "sla_violations": 70,
+    "avg_tardiness": 960.1325933333334,
+    "penalty": 0.0,
+    "ru": 0.8686224421161061,
+    "throughput": 0.011069429924358895,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s\r\nkeluarga=S strategi=langsung\r\n[A] versi=raw best=1.587 via maxmin\r\n[C] VNS: 2 perbaikan (0 gabungan), 1 langkah plateau, best=1.585\r\n[B] Salp sampai t=0.50\r\n[C] VNS: 30 perbaikan (3 gabungan), 122 langkah plateau, best=1.514\r\nselesai best=1.514 FE=4972/5000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 2,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 68.421,
+   "cpu_limit_s": 40,
+   "fitness": 1.4884040952587259,
+   "checkpoints": {
+    "10%": 1.568974154838607,
+    "25%": 1.5275116055819695,
+    "50%": 1.505525259457598,
+    "100%": 1.4878335093027224
+   },
+   "measure": 0.09743067202887523,
+   "Q_run": 100.0,
+   "K_run": 44.47777922604191,
+   "metrics": {
+    "makespan": 78283.0,
+    "cost": 580254.71,
+    "di": 0.18895421202513352,
+    "avg_rt": 15169.906666666666,
+    "sla": 0.09743067202887523,
+    "sla_violations": 70,
+    "avg_tardiness": 977.3477477777777,
+    "penalty": 0.0,
+    "ru": 0.9054278127914106,
+    "throughput": 0.011496748974873216,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s\r\nkeluarga=S strategi=langsung\r\n[A] versi=raw best=1.587 via maxmin\r\n[C] VNS: 3 perbaikan (1 gabungan), 0 langkah plateau, best=1.576\r\n[B] Salp sampai t=0.50\r\n[C] VNS: 34 perbaikan (4 gabungan), 119 langkah plateau, best=1.488\r\nselesai best=1.488 FE=5000/5000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 3,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 56.808,
+   "cpu_limit_s": 40,
+   "fitness": 1.48532210641017,
+   "checkpoints": {
+    "10%": 1.5548836260196899,
+    "25%": 1.5458634486812186,
+    "50%": 1.5101461240694267,
+    "100%": 1.4850034263719902
+   },
+   "measure": 0.10000801442193641,
+   "Q_run": 100.0,
+   "K_run": 44.06716851380829,
+   "metrics": {
+    "makespan": 77829.0,
+    "cost": 579073.83,
+    "di": 0.2004533168384421,
+    "avg_rt": 15620.364444444445,
+    "sla": 0.10000801442193641,
+    "sla_violations": 72,
+    "avg_tardiness": 995.0080422222223,
+    "penalty": 0.0,
+    "ru": 0.9146160974700946,
+    "throughput": 0.011563812974598157,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s\r\nkeluarga=S strategi=langsung\r\n[A] versi=raw best=1.587 via maxmin\r\n[C] VNS: 3 perbaikan (1 gabungan), 0 langkah plateau, best=1.561\r\n[B] Salp sampai t=0.50\r\n[C] VNS: 42 perbaikan (1 gabungan), 111 langkah plateau, best=1.485\r\nselesai best=1.485 FE=5000/5000 t=0.83\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 4,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 56.875,
+   "cpu_limit_s": 40,
+   "fitness": 1.5043017190613939,
+   "checkpoints": {
+    "10%": 1.5337155609898894,
+    "25%": 1.5205936136645617,
+    "50%": 1.5152082249970327,
+    "100%": 1.5039412173697955
+   },
+   "measure": 0.0941999755852009,
+   "Q_run": 100.0,
+   "K_run": 44.9924793959996,
+   "metrics": {
+    "makespan": 79854.0,
+    "cost": 582665.15,
+    "di": 0.21011287356386874,
+    "avg_rt": 15541.346111111112,
+    "sla": 0.0941999755852009,
+    "sla_violations": 68,
+    "avg_tardiness": 927.1958466666667,
+    "penalty": 0.0,
+    "ru": 0.8818505393436772,
+    "throughput": 0.01127056878803817,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s\r\nkeluarga=S strategi=langsung\r\n[A] versi=raw best=1.587 via maxmin\r\n[C] VNS: 3 perbaikan (2 gabungan), 0 langkah plateau, best=1.563\r\n[B] Salp sampai t=0.50\r\n[C] VNS: 26 perbaikan (5 gabungan), 127 langkah plateau, best=1.504\r\nselesai best=1.504 FE=5000/5000 t=0.83\r\n"
+  }
+ ]
+}
