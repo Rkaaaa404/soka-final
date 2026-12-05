@@ -1,0 +1,268 @@
+{
+ "label": "large-v7",
+ "solver": "anggota\\rayka\\v7\\solver.py",
+ "time": "2026-12-04 17:53:16",
+ "seeds": [
+  1,
+  2
+ ],
+ "final": {
+  "Q": 100.0,
+  "S": 100.0,
+  "E": 100.0,
+  "K": 36.504263861536415,
+  "nilai": 90,
+  "cpmk": {
+   "CPMK-1": 36.504263861536415,
+   "CPMK-2": 100.0,
+   "CPMK-3": 100.00000000000001
+  }
+ },
+ "per_instance": [
+  {
+   "Q": 100.0,
+   "S": 100.0,
+   "E": 100.0,
+   "K": 47.15125333458674,
+   "total": 92.07268800018801,
+   "instance": "L-G-N",
+   "fit_median": 1.0929361485188123
+  },
+  {
+   "Q": 100.0,
+   "S": 100.0,
+   "E": 100.0,
+   "K": 14.360343769314905,
+   "total": 87.15405156539724,
+   "instance": "L-R-T",
+   "fit_median": 1.7124002696224043
+  },
+  {
+   "Q": 100.0,
+   "S": 100.0,
+   "E": 100.0,
+   "K": 48.0011944807076,
+   "total": 92.20017917210615,
+   "instance": "L-S-T",
+   "fit_median": 1.4389894853485394
+  }
+ ],
+ "runs": [
+  {
+   "instance": "L-G-N",
+   "seed": 1,
+   "status": "OK",
+   "fe": 3219,
+   "budget": 20000,
+   "wall_s": 68.851,
+   "cpu_limit_s": 40,
+   "fitness": 1.095409119622305,
+   "checkpoints": {
+    "10%": 1.096699270880491,
+    "25%": 1.094743675341993,
+    "50%": 1.094743675341993,
+    "100%": 1.094743675341993
+   },
+   "measure": 0.05796138993376826,
+   "Q_run": 100.0,
+   "K_run": 48.05163412185552,
+   "metrics": {
+    "makespan": 1463.0,
+    "cost": 11628.625,
+    "di": 0.07460571227477865,
+    "avg_rt": 667.0933333333334,
+    "sla": 0.05796138993376826,
+    "sla_violations": 47,
+    "avg_tardiness": 7.496567777777778,
+    "penalty": 0.0,
+    "ru": 0.9711570296479836,
+    "throughput": 0.6151742993848257,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s keluarga=G\r\n[A] versi=blend best=1.279 via maxmin\r\n[I] tahap 1: 2 jadwal dasar, 900 task di-probe, FE=914\r\n[A] versi=id best=1.105 via sa\r\n[C] VNS: 2 perbaikan (1 gabungan), 1 langkah plateau, best=1.102\r\n[B] SA sampai t=0.40\r\n[B] best=1.102 FE=1016\r\n[C] VNS: 7 perbaikan (0 gabungan), 62 langkah plateau, best=1.095\r\nselesai best=1.095 FE=3219/20000 t=1.01\r\n"
+  },
+  {
+   "instance": "L-G-N",
+   "seed": 2,
+   "status": "OK",
+   "fe": 6731,
+   "budget": 20000,
+   "wall_s": 68.248,
+   "cpu_limit_s": 40,
+   "fitness": 1.0904631774153195,
+   "checkpoints": {
+    "10%": 1.0900414463080177,
+    "25%": 1.0898629825575186,
+    "50%": 1.0896403798535483,
+    "100%": 1.0896403798535483
+   },
+   "measure": 0.06669686429603536,
+   "Q_run": 100.0,
+   "K_run": 46.250872547317954,
+   "metrics": {
+    "makespan": 1446.0,
+    "cost": 11626.529999999999,
+    "di": 0.04571390895129985,
+    "avg_rt": 658.1661111111111,
+    "sla": 0.06669686429603536,
+    "sla_violations": 54,
+    "avg_tardiness": 8.747522222222221,
+    "penalty": 0.0,
+    "ru": 0.9833241485131397,
+    "throughput": 0.6224066390041494,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s keluarga=G\r\n[A] versi=blend best=1.279 via maxmin\r\n[I] tahap 1: 2 jadwal dasar, 900 task di-probe, FE=914\r\n[A] versi=id best=1.095 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.094\r\n[B] SA sampai t=0.40\r\n[B] best=1.094 FE=1017\r\n[C] VNS: 4 perbaikan (0 gabungan), 175 langkah plateau, best=1.09\r\nselesai best=1.09 FE=6731/20000 t=1.00\r\n"
+  },
+  {
+   "instance": "L-R-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 63.328,
+   "cpu_limit_s": 40,
+   "fitness": 1.7134249644239183,
+   "checkpoints": {
+    "10%": 1.7696154173711551,
+    "25%": 1.7146298655118997,
+    "50%": 1.7136698748570878,
+    "100%": 1.712974020892581
+   },
+   "measure": 0.07657714801639712,
+   "Q_run": 100.0,
+   "K_run": 14.70308130292947,
+   "metrics": {
+    "makespan": 50087.659,
+    "cost": 181135.86423,
+    "di": 1.3556160617004485,
+    "avg_rt": 7267.8771295,
+    "sla": 0.07657714801639712,
+    "sla_violations": 45,
+    "avg_tardiness": 672.903814,
+    "penalty": 0.0,
+    "ru": 0.6483826971729703,
+    "throughput": 0.019964997765217974,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=1000 m=64 budget=5000 cpu=40.0s keluarga=R\r\n[A] versi=blend best=1.851 via maxmin\r\n[I] tahap 1: 5 jadwal dasar, 470 task di-probe, FE=487\r\n[A] versi=id best=1.77 via sa\r\n[I] tahap 2: 4 jadwal dasar, 1000 task di-probe, FE=1026\r\n[A] versi=id best=1.742 via sa\r\n[C] VNS: 0 perbaikan (0 gabungan), 3 langkah plateau, best=1.742\r\n[B] SA sampai t=0.70\r\n[B] best=1.715 FE=1128\r\n[C] VNS: 2 perbaikan (0 gabungan), 120 langkah plateau, best=1.713\r\nselesai best=1.713 FE=5000/5000 t=0.93\r\n"
+  },
+  {
+   "instance": "L-R-T",
+   "seed": 2,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 63.824,
+   "cpu_limit_s": 40,
+   "fitness": 1.7113755748208903,
+   "checkpoints": {
+    "10%": 1.7926317924519446,
+    "25%": 1.713101347857112,
+    "50%": 1.710734067405456,
+    "100%": 1.7105796094213697
+   },
+   "measure": 0.07773598458176706,
+   "Q_run": 100.0,
+   "K_run": 14.017606235700342,
+   "metrics": {
+    "makespan": 50216.17,
+    "cost": 177378.73004,
+    "di": 1.4624189955529514,
+    "avg_rt": 7378.927399,
+    "sla": 0.07773598458176706,
+    "sla_violations": 44,
+    "avg_tardiness": 718.908265,
+    "penalty": 0.0,
+    "ru": 0.664322790441555,
+    "throughput": 0.019913904226467292,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=1000 m=64 budget=5000 cpu=40.0s keluarga=R\r\n[A] versi=blend best=1.851 via maxmin\r\n[I] tahap 1: 5 jadwal dasar, 470 task di-probe, FE=487\r\n[A] versi=id best=1.793 via sa\r\n[I] tahap 2: 4 jadwal dasar, 1000 task di-probe, FE=1026\r\n[A] versi=id best=1.742 via sa\r\n[C] VNS: 1 perbaikan (0 gabungan), 2 langkah plateau, best=1.741\r\n[B] SA sampai t=0.70\r\n[B] best=1.713 FE=1128\r\n[C] VNS: 2 perbaikan (0 gabungan), 120 langkah plateau, best=1.711\r\nselesai best=1.711 FE=5000/5000 t=0.94\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 59.455,
+   "cpu_limit_s": 40,
+   "fitness": 1.4404885237601366,
+   "checkpoints": {
+    "10%": 1.4795921508650014,
+    "25%": 1.444480631387151,
+    "50%": 1.4408118392410565,
+    "100%": 1.439505149292056
+   },
+   "measure": 0.07798495745225946,
+   "Q_run": 100.0,
+   "K_run": 47.57578387365585,
+   "metrics": {
+    "makespan": 74636.5,
+    "cost": 576568.04,
+    "di": 0.08127787768289131,
+    "avg_rt": 17309.30222222222,
+    "sla": 0.07798495745225946,
+    "sla_violations": 55,
+    "avg_tardiness": 839.1443777777779,
+    "penalty": 0.0,
+    "ru": 0.9696196314805758,
+    "throughput": 0.012058443254975782,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s keluarga=S\r\n[A] versi=raw best=1.587 via maxmin\r\n[I] tahap 1: 2 jadwal dasar, 470 task di-probe, FE=484\r\n[A] versi=id best=1.48 via sa\r\n[I] tahap 2: 2 jadwal dasar, 900 task di-probe, FE=921\r\n[A] versi=id best=1.458 via sa\r\n[C] VNS: 0 perbaikan (0 gabungan), 3 langkah plateau, best=1.458\r\n[B] SA sampai t=0.70\r\n[B] best=1.445 FE=1022\r\n[C] VNS: 5 perbaikan (0 gabungan), 120 langkah plateau, best=1.44\r\nselesai best=1.44 FE=5000/5000 t=0.87\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 2,
+   "status": "OK",
+   "fe": 5000,
+   "budget": 5000,
+   "wall_s": 60.234,
+   "cpu_limit_s": 40,
+   "fitness": 1.437490446936942,
+   "checkpoints": {
+    "10%": 1.478269479295211,
+    "25%": 1.4430060965608085,
+    "50%": 1.4393315080714622,
+    "100%": 1.4373467167253628
+   },
+   "measure": 0.07264447918734493,
+   "Q_run": 100.0,
+   "K_run": 48.426605087759356,
+   "metrics": {
+    "makespan": 73627.0,
+    "cost": 578972.77,
+    "di": 0.10151038650127839,
+    "avg_rt": 17930.08611111111,
+    "sla": 0.07264447918734493,
+    "sla_violations": 51,
+    "avg_tardiness": 794.5841911111112,
+    "penalty": 0.0,
+    "ru": 0.9778689691791055,
+    "throughput": 0.01222377660369158,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s keluarga=S\r\n[A] versi=raw best=1.587 via maxmin\r\n[I] tahap 1: 2 jadwal dasar, 470 task di-probe, FE=484\r\n[A] versi=id best=1.478 via sa\r\n[I] tahap 2: 2 jadwal dasar, 900 task di-probe, FE=921\r\n[A] versi=id best=1.457 via sa\r\n[C] VNS: 0 perbaikan (0 gabungan), 3 langkah plateau, best=1.457\r\n[B] SA sampai t=0.70\r\n[B] best=1.444 FE=1022\r\n[C] VNS: 7 perbaikan (0 gabungan), 118 langkah plateau, best=1.437\r\nselesai best=1.437 FE=5000/5000 t=0.88\r\n"
+  }
+ ]
+}
