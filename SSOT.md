@@ -292,6 +292,8 @@ SOLVE = make_solve(phase_b=my_phase_b, phase_c=None, name="NamaAlgo")
 | `_baseline-ai` v1 | 77 | 77.7 | 87.5 | 73.8 | 73.4 | satu berkas tanpa core |
 | `rayka/salp` (Salp Swarm) | **79** | 79.2 | 89.6 | 75.5 | 72.5 | core + SSA random-key + SA memetik |
 | `rayka/salp_w85` (Salp, wall 85% / CPU 80%) | 79 | 78.9 | 92.7 | 75.6 | 73.7 | +sekitar 20% FE di tier normal; Q tidak berubah signifikan |
+| `rayka/v2` (Salp adaptif + merge + prio ringkas, wall 85%) | 79–81 | 79.0–81.4 | 89–92 | 76.5–78.3 | 74.6–76.4 | Instance besar n=1000 (4 seed): median lebih baik di L-G-N/L-S-T/L-R-T, FE sekitar 5.900 vs 3.100 |
+| `rayka/v3` (v2 + VNS terarah evaluator: tukar task berpanjang mirip, pindah dari VM kritis, plateau, 8 tetangga eksplorasi tanpa saringan) | 84 | 83.7 | 94.5 | 79.5 | 79.5 | n=1000 (4 seed): median L-G-N 1,188 · L-S-T 1,489 · L-R-T 1,756; semua OK, sekitar 69 dari 80 detik |
 | `rayka/minmaxga` (GA seed Max-Min/Min-Min) | 78 | 78.0 | 89.9 | 75.2 | 73.3 | |
 | `rayka/phs` (Polyrhythmic Harmony Search) | 78 | 77.6 | **98.6** | 75.3 | 71.5 | paling konsisten |
 | `rayka/csa` (Clonal Selection, B + C) | 77 | 76.3 | 92.1 | 73.5 | 70.1 | CLONALG juga di fase C |
@@ -339,3 +341,133 @@ Nilai kelima solver core hampir sama karena fase C-nya sama, dan fase C itulah y
 - [ ] Strategy card diisi (`final/STRATEGY-CARD.md`), termasuk deklarasi AI yang jujur.
 - [ ] Semua anggota bisa menjelaskan kode: berapa FE per fase, di baris mana evaluator dipanggil, dan kenapa Q
       rendah di instance tertentu.
+
+
+## Hasil graded
+- **#62** (`final/solver.py`, Salp): nilai **75** (Q 74,6 · S 95,6 · E 72,5 · K 65,8). Semua OK. Paling lemah di
+  instance n=1000: H-G3 Q 61, H-R3 Q 54,8. Di sana solver dibatasi waktu (sekitar 3.500 dari 20.000 FE).
+- **Pelajaran:**
+  - Di n=1000, optimasi surrogate (Salp/SA) lebih berharga daripada tambahan FE untuk local search; jangan dipangkas.
+  - Waktu per FE didominasi ukuran JSON yang dibaca harness byte per byte (oracle cuma sekitar 0,7 ms).
+  - Oracle mengurutkan task per VM berdasarkan (prio, id), jadi prio cukup naik bila urutan EDD mundur dalam id.
+    Dengan begitu prio kebanyakan 1 digit.
+- **v3** (terinspirasi pola A-2: walk yang dipandu evaluator + plateau, tapi implementasi dan nama sendiri).
+  Tukar task berpanjang mirip efektif karena surrogate tidak bisa membedakannya, sedangkan evaluator bisa.
+  Langkah ini mengeksploitasi galat estimasi.
+- **#72** (`final/solver_v3.py`, Salp + VNS): nilai **83** (Q 83,1 · S 97,4 · E 80,1 · K 76,0). Q terendah ada di
+  H-G3 (74), H-S1 (79), H-R3 (79), dan H-G2 (80).
+
+## Riset menuju 90 (4 Des)
+- **Batas atas informasi:** SA dengan panjang task ASLI (6 detik, mulai dari EDD-MCT) dibanding koreksi global
+  terbaik `L = est*(calib/est)^w`:
+
+  | Instance | Dengan panjang asli | Koreksi global terbaik | BKS |
+  |---|---|---|---|
+  | P-G-N | 1,103 | 1,268 | 1,095 |
+  | P-R-N | 0,903 | 1,067 | 0,881 |
+
+  Di SDSC dan P-R-T celahnya kecil. Kesimpulan: untuk GoCJ dan SYN, celahnya adalah informasi per task.
+  Koreksi global saja tidak cukup.
+- **Belajar panjang per task dari selisih Δfitness resmi − Δsurrogate (NLMS/Kaczmarz) gagal:**
+  - tanpa clip, divergen;
+  - dengan clip ±0,03 dan atribusi hanya ke task yang dipindah, galat turun dari 0,233 ke 0,195 (lambat);
+  - dengan atribusi ke semua task di VM tersentuh, malah memburuk.
+- **Titik awal local search berpengaruh besar.** Di P-G-N (120 batch × 32 FE, oracle langsung), hasil akhirnya
+  1,16–1,31 tergantung heuristik dan varian awal. Fitness awal tidak memprediksi hasil akhir.
+- **v3 tanpa Salp** (`anggota/rayka/v4/ablasi/nosalp.py`): public 83, hampir sama dengan v3 (84).
+- **Multi-start dengan seleksi bertahap (racing) kalah dari single-start** pada budget yang sama:
+
+  | Instance | Racing | Single-start |
+  |---|---|---|
+  | P-G-N | 1,175 | 1,165 |
+  | P-R-N | 1,026 | 0,992 |
+  | P-S-N | 1,488 | 1,471 |
+
+  Kesimpulan: local search terus membaik, jadi budget sebaiknya dipusatkan ke satu jalur.
+- **Tidak mengirim `prio` (urutan id) saat evaluasi:** korelasi peringkat dengan evaluasi EDD cuma 0,41–0,69, jadi ide
+  ini tidak bisa dipakai.
+- **v4 (`anggota/rayka/v4/solver.py`, upload di `final/solver_v4.py`):** strategi dipilih per keluarga instance
+  (`problem.family`).
+  - GoCJ/SDSC: 12 heuristik mentah (4 heuristik × 3 varian panjang) dievaluasi, lalu langsung VNS. Tanpa SA dan Salp.
+  - SYN: jalur v3, yaitu polesan SA + Salp.
+  - Hasil public: nilai 85 (Q 84,6 · S 99,4 · E 81,0 · K 78,9); v3 dapat 84.
+  - Instance besar: L-G-N 1,183 (v3 1,188); L-S-T 1,496 (v3 1,489, sedikit lebih buruk dan masih dalam batas noise).
+- **#73** (`final/solver_v4.py`): nilai **85** (Q 85,0 · S 99,0 · E 80,1 · K 77,5). 8 dari 9 instance hidden naik
+  dibanding #72. Ini submission terbaik saat ini.
+
+## Riset GoCJ besar (setelah #73)
+- **Profil v4 di L-G-N:**
+  - 94% waktu habis menunggu evaluasi (pipe harness); membuat tetangga cuma sekitar 6%.
+  - Tingkat sukses per jenis langkah: pindah-dari-VM-kritis 14% (tapi cepat habis setelah makespan seimbang),
+    tukar-mirip 0,8%, eksplorasi 1,1%, tukar acak 1,8%.
+- **v5** (`anggota/rayka/v5/solver.py`, porsi slot per jenis langkah adaptif ala ALNS):
+  - L-G-N median 1,178 (v4 1,183, masih dalam batas noise);
+  - public 83 (v4 85). **Tidak dipakai.**
+- **Koreksi Bayes panjang task** (prior GoCJ/SDSC dari calibration.json + tabel galat bersyarat):
+  - Galat per task di GoCJ turun dari 0,31 ke 0,17.
+  - Tapi SA dengan panjang itu lebih buruk. Penyebabnya, tabel bersyarat untuk kelompok 19 terlalu sempit
+    (r 0,630–0,689), sehingga task 525k dengan r=0,705 ditebak 78k.
+  - Dengan likelihood campuran 0,3 tabel + 0,7 `tempered_percentiles`, hasilnya setara blend
+    (P-G-N 1,238 vs 1,244), masih jauh dari panjang asli (1,10).
+  - Kesimpulan: rata-rata posterior tidak menggantikan identitas per task. Prototipe ada di
+    scratchpad (`bayes_fast.py`), tidak dimasukkan ke solver.
+
+## Identifikasi panjang task lewat probe (v6, 4 Des)
+- **Pola top 3 baru** (C-8 95, C-2 94, C-7 91): semuanya mengidentifikasi panjang task dari evaluator. Nama dan kode
+  mereka tidak dipakai; desain probe di bawah ini dibuat sendiri.
+- **Ide probe:**
+  - Satu VM 1-PE (SMALL) dibuat paling lama selesai. Caranya, task-task terbesar dipindah ke sana sampai
+    selesainya 1,3× VM lain menurut estimasi.
+  - Task i ditempel paling akhir di VM itu (prio > semua task di VM tsb), sehingga makespan naik tepat L_i/500.
+    Untuk task rata-rata itu sekitar 0,06 fitness, sedangkan resolusi pembulatan cuma 0,001.
+  - Satu task = satu FE.
+- **Menyelesaikan panjangnya:**
+  - Selisih fitness probe − dasar dihitung ulang di model (cukup VM asal dan VM probe, lewat `vm_stats`) sebagai
+    fungsi L_i, lalu di-solve dengan secant.
+  - Hasilnya digabung dengan estimasi awal, dibobot presisi:
+    - galat ukur = 0,41·ulp / kemiringan;
+    - galat prior = 0,3·L0.
+  - Diulang 3 kali karena task lain ikut membaik.
+- **Detail desain:**
+  - Task yang menjadi pemberat di-probe di jadwal dasar kedua.
+  - Task yang dibatasi RAM memakai VM probe sesuai tipe termurahnya. Untuk VM 2-PE, task ditaruh paling depan.
+- **Akurasi:**
+  - GoCJ dan SYN-N: galat median 0,5–1% (sebelumnya 24%).
+  - SDSC dan SYN heavy-tail: median 3–7%. Task kecil tertutup pembulatan, tapi galat berbobot panjang hanya 0,3–0,5%.
+- **SA 6 detik dengan panjang hasil identifikasi** hampir sama dengan SA yang diberi panjang asli:
+
+  | Instance | Panjang identifikasi | Panjang asli |
+  |---|---|---|
+  | P-G-N | 1,108 | 1,104 |
+  | P-R-N | 0,925 | 0,899 |
+  | P-S-N | 1,483 | 1,476 |
+
+- **Gagal:** koreksi offset pembulatan jadwal dasar (y0 − model) membuat hasil divergen karena galat pemberat masuk
+  ke makespan. Ide ini dibuang.
+- **v6** (`anggota/rayka/v6/solver.py` = `final/solver_v6.py`): A (12 heuristik) → I (identifikasi, ~n FE, maksimal
+  40% budget, berhenti di t=0,5) → SA + Salp di model hasil identifikasi (semua keluarga) → VNS.
+  - Public 3 seed: **93** (Q 95,6 · S 100 · E 89,6 · K 78,5); v4 dapat 85.
+  - Instance besar: L-G-N 1,089 (v4 1,183); L-S-T 1,450 (v4 1,496); L-R-T 1,709.
+  - Kelemahan: E di instance tight, karena probe memakan budget awal.
+- **#94** (`final/solver_v6.py`): nilai **91** (Q 94,3 · S 97,8 · E 87,3 · K 75,5).
+  - H-G3 Q 97,1; H-R3 terlemah (Q 87,5, E 72,2); H-R1 Q 89,3.
+  - H-S3: S 84 karena seed #1 dapat 1,441, padahal dua seed lain 1,40.
+
+## v7 (4 Des sore)
+- **Probe dua tahap** bila budget kecil:
+  - tahap 1: task terpanjang sampai 10% budget dikurangi 30 FE;
+  - lalu solve, SA singkat (0,05 waktu), dan evaluasi hasilnya;
+  - tahap 2: sisa task.
+  - Dampak: E di tight naik. P-R-T 76,7 → sekitar 86–90; P-G-T 86,8 → 89–91.
+- **Porsi probe tetap** (MAX_PROBE_SHARE 0,08/0,12/0,16) ternyata merugikan GoCJ tight (Q 98 → 94). Tidak dipakai.
+- **Salp diganti satu SA lanjutan** (T0_rel 0,005) dari jadwal terbaik.
+  - Dengan surrogate akurat, satu SA panjang mengalahkan multi-start 4×¼ waktu. Contoh panjang asli, 12 detik:
+    P-R-T 1,409 vs 1,418.
+  - Porsi waktu SA: 0,4–0,7 terbaik (public 94); 0,2–0,5 dapat 93; 0,6–0,85 dapat 93 (P-S-N turun).
+- **Versi bersih** `anggota/rayka/v7/solver.py` = `final/solver_v7.py` (kode Salp/KeyCodec dibuang):
+  - public 93–94 (Q 96,0–96,8 · E 92,8–93,2), noise antar-run sekitar 1;
+  - besar: L-G-N 1,093, L-R-T 1,712, L-S-T 1,439.
+- **#113** (`final/solver_v7.py`): nilai **93** (Q 96,2 · S 100 · E 92,8 · K 76,1). Ini submission terbaik saat ini.
+  - Q per instance: H-G1 98,6; H-G2 97,2; H-G3 97,3; H-R1 95,5; H-R2 96,8; H-R3 89,6; H-S1 97,1; H-S2 98,2;
+    H-S3 95,4.
+  - Terlemah: H-R3 (Q 89,6, K 54,5).
