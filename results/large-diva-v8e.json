@@ -1,0 +1,268 @@
+{
+ "label": "large-diva-v8e",
+ "solver": "anggota\\diva\\v8\\solver.py",
+ "time": "2026-12-06 16:02:41",
+ "seeds": [
+  1,
+  2
+ ],
+ "final": {
+  "Q": 98.70037930524656,
+  "S": 97.2070251113549,
+  "E": 98.70037930524656,
+  "K": 25.373233565411663,
+  "nilai": 88,
+  "cpmk": {
+   "CPMK-1": 25.373233565411663,
+   "CPMK-2": 98.70037930524656,
+   "CPMK-3": 98.48704299183346
+  }
+ },
+ "per_instance": [
+  {
+   "Q": 96.1011379157397,
+   "S": 100.0,
+   "E": 96.1011379157397,
+   "K": 34.63714998016009,
+   "total": 87.2714259338288,
+   "instance": "L-G-N",
+   "fit_median": 1.2792724400998452
+  },
+  {
+   "Q": 100.0,
+   "S": 91.62107533406467,
+   "E": 100.0,
+   "K": 41.48255071607489,
+   "total": 90.3844901408177,
+   "instance": "L-S-T",
+   "fit_median": 1.5296893277878065
+  },
+  {
+   "Q": 100.0,
+   "S": 100.0,
+   "E": 100.0,
+   "K": 0.0,
+   "total": 85.0,
+   "instance": "L-R-T",
+   "fit_median": 1.7422178866193638
+  }
+ ],
+ "runs": [
+  {
+   "instance": "L-G-N",
+   "seed": 1,
+   "status": "TLE",
+   "fe": 518,
+   "budget": 20000,
+   "wall_s": 80.355,
+   "cpu_limit_s": 40,
+   "fitness": 1.2792724400998452,
+   "checkpoints": {
+    "10%": 1.2792724400998452,
+    "25%": 1.2792724400998452,
+    "50%": 1.2792724400998452,
+    "100%": 1.2792724400998452
+   },
+   "measure": 0.1230349032515496,
+   "Q_run": 96.1011379157397,
+   "K_run": 34.63714998016009,
+   "metrics": {
+    "makespan": 1856.0,
+    "cost": 11667.630000000001,
+    "di": 0.6422130808724382,
+    "avg_rt": 608.4091666666667,
+    "sla": 0.1230349032515496,
+    "sla_violations": 98,
+    "avg_tardiness": 18.47768888888889,
+    "penalty": 0.0,
+    "ru": 0.738287563981681,
+    "throughput": 0.4849137931034483,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "best_evaluated",
+   "message": "batas waktu habis",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s keluarga=G\r\n[A] versi=blend best=1.279 via maxmin FE=6\r\n"
+  },
+  {
+   "instance": "L-G-N",
+   "seed": 2,
+   "status": "TLE",
+   "fe": 518,
+   "budget": 20000,
+   "wall_s": 80.354,
+   "cpu_limit_s": 40,
+   "fitness": 1.2792724400998452,
+   "checkpoints": {
+    "10%": 1.2792724400998452,
+    "25%": 1.2792724400998452,
+    "50%": 1.2792724400998452,
+    "100%": 1.2792724400998452
+   },
+   "measure": 0.1230349032515496,
+   "Q_run": 96.1011379157397,
+   "K_run": 34.63714998016009,
+   "metrics": {
+    "makespan": 1856.0,
+    "cost": 11667.630000000001,
+    "di": 0.6422130808724382,
+    "avg_rt": 608.4091666666667,
+    "sla": 0.1230349032515496,
+    "sla_violations": 98,
+    "avg_tardiness": 18.47768888888889,
+    "penalty": 0.0,
+    "ru": 0.738287563981681,
+    "throughput": 0.4849137931034483,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "best_evaluated",
+   "message": "batas waktu habis",
+   "stderr_tail": "n=900 m=64 budget=20000 cpu=40.0s keluarga=G\r\n[A] versi=blend best=1.279 via maxmin FE=6\r\n"
+  },
+  {
+   "instance": "L-R-T",
+   "seed": 1,
+   "status": "TLE",
+   "fe": 496,
+   "budget": 5000,
+   "wall_s": 80.418,
+   "cpu_limit_s": 40,
+   "fitness": 1.7422178866193638,
+   "checkpoints": {
+    "10%": 1.7422178866193638,
+    "25%": 1.7422178866193638,
+    "50%": 1.7422178866193638,
+    "100%": 1.7422178866193638
+   },
+   "measure": 0.14708134774389386,
+   "Q_run": 100.0,
+   "K_run": 0.0,
+   "metrics": {
+    "makespan": 50087.659,
+    "cost": 180041.52155,
+    "di": 1.4762709848725768,
+    "avg_rt": 5824.9517995,
+    "sla": 0.14708134774389386,
+    "sla_violations": 100,
+    "avg_tardiness": 1003.2957520000001,
+    "penalty": 0.0,
+    "ru": 0.6425548488931424,
+    "throughput": 0.019964997765217974,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "best_evaluated",
+   "message": "batas waktu habis",
+   "stderr_tail": "n=1000 m=64 budget=5000 cpu=40.0s keluarga=R\r\n[A] versi=raw best=1.742 via cc_1.4 FE=6\r\n[I] tahap 1: 5 dasar, 485/923/1000 task, FE=496\r\n"
+  },
+  {
+   "instance": "L-R-T",
+   "seed": 2,
+   "status": "TLE",
+   "fe": 496,
+   "budget": 5000,
+   "wall_s": 80.326,
+   "cpu_limit_s": 40,
+   "fitness": 1.7422178866193638,
+   "checkpoints": {
+    "10%": 1.7422178866193638,
+    "25%": 1.7422178866193638,
+    "50%": 1.7422178866193638,
+    "100%": 1.7422178866193638
+   },
+   "measure": 0.14708134774389386,
+   "Q_run": 100.0,
+   "K_run": 0.0,
+   "metrics": {
+    "makespan": 50087.659,
+    "cost": 180041.52155,
+    "di": 1.4762709848725768,
+    "avg_rt": 5824.9517995,
+    "sla": 0.14708134774389386,
+    "sla_violations": 100,
+    "avg_tardiness": 1003.2957520000001,
+    "penalty": 0.0,
+    "ru": 0.6425548488931424,
+    "throughput": 0.019964997765217974,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "best_evaluated",
+   "message": "batas waktu habis",
+   "stderr_tail": "n=1000 m=64 budget=5000 cpu=40.0s keluarga=R\r\n[A] versi=raw best=1.742 via cc_1.4 FE=6\r\n[I] tahap 1: 5 dasar, 485/923/1000 task, FE=496\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 1,
+   "status": "TLE",
+   "fe": 494,
+   "budget": 5000,
+   "wall_s": 80.345,
+   "cpu_limit_s": 40,
+   "fitness": 1.5431054926646643,
+   "checkpoints": {
+    "10%": 1.5431054926646643,
+    "25%": 1.5431054926646643,
+    "50%": 1.5431054926646643,
+    "100%": 1.5431054926646643
+   },
+   "measure": 0.1448877318599605,
+   "Q_run": 100.0,
+   "K_run": 36.91713179704,
+   "metrics": {
+    "makespan": 84870.5,
+    "cost": 584685.24,
+    "di": 0.06206822363140372,
+    "avg_rt": 16253.023888888889,
+    "sla": 0.1448877318599605,
+    "sla_violations": 97,
+    "avg_tardiness": 1845.495608888889,
+    "penalty": 0.0,
+    "ru": 0.8343202842860593,
+    "throughput": 0.010604391396303781,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "best_evaluated",
+   "message": "batas waktu habis",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s keluarga=S\r\n[A] versi=calib best=1.564 via cc_1.4 FE=6\r\n[I] tahap 1: 2 dasar, 485/578/900 task, FE=493\r\n"
+  },
+  {
+   "instance": "L-S-T",
+   "seed": 2,
+   "status": "TLE",
+   "fe": 495,
+   "budget": 5000,
+   "wall_s": 80.44,
+   "cpu_limit_s": 40,
+   "fitness": 1.516273162910949,
+   "checkpoints": {
+    "10%": 1.516273162910949,
+    "25%": 1.516273162910949,
+    "50%": 1.516273162910949,
+    "100%": 1.516273162910949
+   },
+   "measure": 0.08757482027952748,
+   "Q_run": 100.0,
+   "K_run": 46.04796963510978,
+   "metrics": {
+    "makespan": 83501.0,
+    "cost": 584685.24,
+    "di": 0.06206822363140372,
+    "avg_rt": 14635.872777777779,
+    "sla": 0.08757482027952748,
+    "sla_violations": 57,
+    "avg_tardiness": 1205.5406377777779,
+    "penalty": 0.0,
+    "ru": 0.8480039722578173,
+    "throughput": 0.01077831403216728,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "best_evaluated",
+   "message": "batas waktu habis",
+   "stderr_tail": "n=900 m=64 budget=5000 cpu=40.0s keluarga=S\r\n[A] versi=calib best=1.564 via cc_1.4 FE=6\r\n[I] tahap 1: 2 dasar, 485/578/900 task, FE=493\r\n[I-early] best=1.516 FE=495\r\nselesai best=1.516 FE=495/5000 t=1.13\r\n"
+  }
+ ]
+}
