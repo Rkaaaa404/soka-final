@@ -1,0 +1,69 @@
+{
+ "label": "v8-solver",
+ "solver": "anggota/diva/v8/solver.py",
+ "time": "2026-12-07 08:12:28",
+ "seeds": [
+  1
+ ],
+ "final": {
+  "Q": 99.97937360636986,
+  "S": 100.0,
+  "E": 92.15426271927079,
+  "K": 86.73838893424094,
+  "nilai": 97,
+  "cpmk": {
+   "CPMK-1": 86.73838893424094,
+   "CPMK-2": 92.15426271927079,
+   "CPMK-3": 99.98232023403132
+  }
+ },
+ "per_instance": [
+  {
+   "Q": 99.97937360636986,
+   "S": 100.0,
+   "E": 92.15426271927079,
+   "K": 86.73838893424094,
+   "total": 96.82152191184868,
+   "instance": "P-G-T",
+   "fit_median": 1.0693991920130594
+  }
+ ],
+ "runs": [
+  {
+   "instance": "P-G-T",
+   "seed": 1,
+   "status": "OK",
+   "fe": 1500,
+   "budget": 1500,
+   "wall_s": 12.517,
+   "cpu_limit_s": 15,
+   "fitness": 1.0693991920130594,
+   "checkpoints": {
+    "10%": 1.159439309721812,
+    "25%": 1.0784869629760359,
+    "50%": 1.0759417991899551,
+    "100%": 1.0693991920130594
+   },
+   "measure": 0.037155189808655405,
+   "Q_run": 99.97937360636986,
+   "K_run": 86.73838893424094,
+   "metrics": {
+    "makespan": 1524.0,
+    "cost": 3966.29,
+    "di": 0.03445633942807446,
+    "avg_rt": 690.2091666666666,
+    "sla": 0.037155189808655405,
+    "sla_violations": 10,
+    "avg_tardiness": 5.387213333333334,
+    "penalty": 0.0,
+    "ru": 0.9902600065616798,
+    "throughput": 0.1968503937007874,
+    "deadline_ok": true,
+    "cost_ok": true
+   },
+   "final_source": "final",
+   "message": "",
+   "stderr_tail": "n=300 m=20 budget=1500 cpu=15.0s keluarga=GoCJ\n[A] versi=blend best=1.21 via maxmin FE=6\n[I] tahap 1: 2 dasar, 135/300/300 task, FE=143\n[I-early] best=1.159 FE=146\n[I] tahap 2: 2 dasar, 300/300/300 task, FE=313\n[B] Multi-start SA sampai t=0.80 (FE=313)\n[B] best=1.079 FE=315\n[C] VNS: 9 perbaikan (0 gabungan), 29 plateau, best=1.069\nselesai best=1.069 FE=1500/1500 t=0.89\n"
+  }
+ ]
+}
